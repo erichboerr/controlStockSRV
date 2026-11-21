@@ -1,4 +1,4 @@
-🚀 Guía de Deploy con PM2
+# 🚀 Guía de Deploy con PM2
 
 Este documento resume los pasos necesarios para desplegar la aplicación en el servidor y asegurar que PM2 mantenga los procesos activos incluso después de un reinicio.
 

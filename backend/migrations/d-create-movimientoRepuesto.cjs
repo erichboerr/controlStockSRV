@@ -1,10 +1,22 @@
 "use strict";
 const { Sequelize } = require("sequelize");
-/** @type {import('sequelize-cli').Migration} */
+
+/**
+ * Migración: tabla movimiento_repuesto (ingresos y egresos de repuestos).
+ *
+ * Cambio respecto a la versión anterior: SOLO el `down`. El `up` y el
+ * esquema resultante quedan idénticos, así que no afecta a bases ya migradas.
+ *
+ * @type {import('sequelize-cli').Migration}
+ */
 module.exports = {
+  // ───────────────────────── UP: crea la tabla ─────────────────────────
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable("movimiento_repuesto", {
       id: { type: Sequelize.INTEGER, autoIncrement: true, primaryKey: true },
+
+      // En Postgres este ENUM crea un tipo propio:
+      // "enum_movimiento_repuesto_tipo". Ese tipo vive aparte de la tabla.
       tipo: {
         type: Sequelize.ENUM("ingreso", "egreso"),
         allowNull: false,
@@ -17,12 +29,16 @@ module.exports = {
         type: Sequelize.DATE,
         allowNull: false,
       },
+
+      // FK al repuesto: si se borra el repuesto, se borran sus movimientos.
       repuestoId: {
         type: Sequelize.INTEGER,
         allowNull: false,
         references: { model: "repuestos", key: "id" },
         onDelete: "CASCADE",
       },
+
+      // FK al proveedor (solo ingresos): si se borra, queda en NULL.
       proveedorId: {
         type: Sequelize.INTEGER,
         allowNull: true,
@@ -33,16 +49,21 @@ module.exports = {
         type: Sequelize.STRING,
         allowNull: true,
       },
+
+      // FK al servicio (solo egresos): si se borra, queda en NULL.
       servicioId: {
         type: Sequelize.INTEGER,
         allowNull: true,
         references: { model: "servicios", key: "id" },
         onDelete: "SET NULL",
       },
+
       flagHabilitado: {
         type: Sequelize.BOOLEAN,
         defaultValue: true,
       },
+
+      // Timestamps y borrado lógico (paranoid).
       createdAt: {
         type: Sequelize.DATE,
         allowNull: true,
@@ -58,7 +79,17 @@ module.exports = {
     });
   },
 
+  // ──────────────────────── DOWN: revierte todo ────────────────────────
   async down(queryInterface, Sequelize) {
+    // 1) Borra la tabla.
     await queryInterface.dropTable("movimiento_repuesto");
+
+    // 2) Borra el tipo ENUM, que dropTable no elimina en Postgres desde
+    //    sequelize-cli. Sin esto, el siguiente `migrate` falla con:
+    //    type "enum_movimiento_repuesto_tipo" already exists
+    //    IF EXISTS lo vuelve idempotente.
+    await queryInterface.sequelize.query(
+      'DROP TYPE IF EXISTS "enum_movimiento_repuesto_tipo";'
+    );
   },
 };
