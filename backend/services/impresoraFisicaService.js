@@ -2,6 +2,7 @@ import { createError } from "../utils/createError.js";
 import ImpresoraFisica from "../models/ImpresoraFisica.js";
 import ImpresoraServicio from "../models/ImpresoraServicio.js";
 import Impresora from "../models/Impresora.js";
+import Servicio from "../models/Servicio.js";
 import sequelize from "../config/db.js";
 
 export async function getAll() {
@@ -20,6 +21,26 @@ export async function getAll() {
         where: { fechaRetiro: null },
       },
     ],
+  });
+}
+
+export async function getBySerie(numeroSerie) {
+  return ImpresoraFisica.findOne({
+    where: sequelize.where(
+      sequelize.fn("upper", sequelize.col("ImpresoraFisica.numeroSerie")),
+      numeroSerie.trim().toUpperCase()
+    ),
+    include: [
+      { model: Impresora, as: "impresora", include: ["marca", "modelo"] },
+      {
+        model: ImpresoraServicio,
+        as: "servicios",
+        required: false,
+        where: { fechaRetiro: null },
+        include: [{ model: Servicio, as: "servicio" }],
+      },
+    ],
+    paranoid: false,
   });
 }
 

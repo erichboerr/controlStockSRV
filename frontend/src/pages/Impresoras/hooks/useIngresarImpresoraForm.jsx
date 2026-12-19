@@ -151,11 +151,12 @@ export default function useIngresarImpresoraForm() {
         "success"
       );
 
-      // Reseteamos marca/modelo/series para permitir cargar otro modelo
-      // del mismo remito sin tener que volver a tipear proveedor/remito
+      // Dejar el formulario vacío para iniciar un ingreso independiente.
       setMarca(null);
       setModelo(null);
       setSeries([""]);
+      setProveedor(null);
+      setRemito("");
     } catch (error) {
       console.error("Error al ingresar impresoras:", error);
       const mensaje =

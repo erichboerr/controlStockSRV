@@ -57,6 +57,7 @@ import AjusteInsumos from "../pages/Egresos/AjustesInsumos.jsx";
 //Listados
 import ListarImpresorasPorServicio from "../pages/Listados/ListarImpresorasPorServicio.jsx";
 import ListarServiciosPorImpresora from "../pages/Listados/ListarServiciosPorImpresora.jsx";
+import ListarImpresoraPorSerie from "../pages/Listados/ListarImpresoraPorSerie.jsx";
 
 
 //Reportes
@@ -178,6 +179,7 @@ export default function AppRouter() {
         {/* Listados */}
         <Route path="/ListarImpresorasPorServicio" element={<ListarImpresorasPorServicio />} />
         <Route path="/ListarServiciosPorImpresora" element={<ListarServiciosPorImpresora />} />
+        <Route path="/ListarImpresoraPorSerie" element={<ListarImpresoraPorSerie />} />
 
 
         {/* Repuestos */}

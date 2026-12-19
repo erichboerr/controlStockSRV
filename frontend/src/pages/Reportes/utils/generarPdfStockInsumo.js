@@ -9,11 +9,10 @@ export default function generarPdfStockInsumo(data) {
 
   autoTable(doc, {
     startY: 25,
-    head: [["Insumo", "Ingresos", "Egresos", "Stock"]],
+    head: [["Insumo", "Compatible con", "Stock actual"]],
     body: data.map((i) => [
       i.insumo,
-      i.ingresos,
-      i.egresos,
+      i.compatibilidad,
       i.stock,
     ]),
   });

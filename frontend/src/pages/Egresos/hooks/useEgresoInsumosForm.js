@@ -130,7 +130,6 @@ export default function useEgresoInsumosForm() {
   const cerrarModalImpresion = () => {
     setShowConfirmPrint(false);
     setEgresoParaImprimir(null);
-    handleCancelar();
     setEnviando(false);
   };
 
@@ -214,8 +213,12 @@ export default function useEgresoInsumosForm() {
       });
 
       addToast("✅ Egreso registrado correctamente", "success");
-      handleCancelar();  
-
+      setServicioSeleccionado(null);
+      setMarcaSeleccionada(null);
+      setModeloSeleccionado(null);
+      setInsumoSeleccionado(null);
+      setCantidad("");
+      setListaEgreso([]);
       // ✅ Guardamos datos para imprimir
       setEgresoParaImprimir({
         servicio: servicioSeleccionado,

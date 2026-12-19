@@ -5,6 +5,7 @@ import {
   obtenerSeriesDisponibles,
   darDeBajaImpresoraService,
   updateSerie,
+  getBySerie,
 } from "../services/impresoraFisicaService.js";
 
 /************************************************** */
@@ -13,6 +14,18 @@ export async function ListarImpresorasFisicas(req, res, next) {
   try {
     const impresoras = await getAll();
     res.json(impresoras);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function buscarImpresoraPorSerie(req, res, next) {
+  try {
+    const impresora = await getBySerie(req.params.numeroSerie);
+    if (!impresora) {
+      return res.status(404).json({ error: "No se encontró una impresora con ese número de serie" });
+    }
+    res.json(impresora);
   } catch (err) {
     next(err);
   }

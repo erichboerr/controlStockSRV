@@ -152,18 +152,22 @@ export default function useAgregarImpresoraForm() {
     await AgregarInsumos(modeloCreado.id);
 
     // 4) Crear impresora
+    let impresoraCreada = false;
     try {
       await axios.post(impresoraUrl, {
         marcaId: marca.id,
         modeloId: modeloCreado.id,
       });
+      impresoraCreada = true;
       addToast("✅ Impresora creada correctamente", "success");
       return true;
     } catch {
       addToast("❌ Error al guardar impresora", "danger");
       return false;
     } finally {
-      handleCancelar();
+      if (impresoraCreada) {
+        handleCancelar();
+      }
     }
   };
 

@@ -7,6 +7,7 @@ import {
   ListarSeriesDisponibles,
   darDeBajaImpresora,
   actualizarSerieImpresora,
+  buscarImpresoraPorSerie,
 } from "../controllers/impresoraFisicaController.js";
 
 
@@ -14,6 +15,7 @@ const router = express.Router();
 
 router.get( "/",authMiddleware, ListarImpresorasFisicas);
 router.get( "/series",authMiddleware, ListarSeriesDisponibles);
+router.get("/serie/:numeroSerie", authMiddleware, buscarImpresoraPorSerie);
 
 
 router.post( "/", authMiddleware,IngresarImpresoraFisica);

@@ -136,6 +136,7 @@ export const MENU_CONFIG = [
     items: [
       { label: "Listar Impresoras en servicios", route: "/ListarImpresorasPorServicio" },
       { label: "Listar Servicios que tienen impresoras", route: "/ListarServiciosPorImpresora" },
+      { label: "Listar Impresora por serie", route: "/ListarImpresoraPorSerie" },
     ],
   },
 

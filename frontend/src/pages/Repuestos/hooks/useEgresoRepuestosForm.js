@@ -62,7 +62,6 @@ export default function useEgresoRepuestosForm() {
   const cerrarModalImpresion = () => {
     setShowConfirmPrint(false);
     setEgresoParaImprimir(null);
-    handleCancelar();
     setEnviando(false);
   };
 
@@ -167,6 +166,10 @@ export default function useEgresoRepuestosForm() {
         lista: itemsFinal,
       });
 
+      setServicioSeleccionado(null);
+      setRepuestosSeleccionado(null);
+      setCantidad("");
+      setListaEgreso([]);
       setShowConfirmPrint(true); // 👈 abre modal
     } catch (error) {
       const msg =
